@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fala Rapá Identidade Visual</title>
+<meta name="description" content="Identidade visual do Fala Rapá! podcast, por Studio Nuff.">
+<meta property="og:title" content="Fala Rapá! Identidade visual 2026">
+<meta property="og:image" content="img/hero-poster.jpg">
+<link rel="icon" href="marca/02_avatar-vermelho.svg">
+<link rel="preload" href="fonts/BaseNeue-SuperCondBlack.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/BaseNeue-ExpandedMedium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: case de identidade com a linguagem de estúdio do Velorn, falando com a voz do Fala Rapá
+   IDEA o cubo 3D fica no fundo do palco enquanto o case passa na frente, como um set de gravação
+   PICTURE o loop do cubo fixo atrás das duas primeiras seções; depois faixas de projeto com letreiro gigante correndo atrás da peça
+   COLOUR preto de fundo, vermelho Fala Rapá em faixas cheias, creme pra ler, carvão nos cards
+   TYPE só a família da marca, Base Neue: Super Condensed Black no lettering e Expanded no texto, sempre em caixa alta (acentos desenhados em CSS sobre a letra base, porque a Base Neue não tem acentuadas; pontuação que falta cai na Archivo)
+   LAYOUT rótulo de seção à esquerda, título enorme, conteúdo em grade; no celular tudo em uma coluna */
+@font-face{font-family:"BN Super Cond";src:url(fonts/BaseNeue-SuperCondBlack.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"BN Expanded";src:url(fonts/BaseNeue-ExpandedMedium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"BN Expanded";src:url(fonts/BaseNeue-ExpandedBold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--fd:"BN Super Cond",Archivo,Impact,sans-serif;--fe:"BN Expanded",Archivo,Arial,sans-serif;color-scheme:dark;--bg:#000;--wine:#15080F;--coal:#1A1718;--ink:#FFE3CD;--red:#FF0019;--mute:#FFE3CD8c;--line:#FFE3CD22;--g:max(4vw,16px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.65 var(--fe);font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:0;overflow-x:clip}
+b,strong{font-weight:700}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em;max-width:58ch}
+.sec{position:relative;z-index:2;padding:clamp(72px,10vw,150px) var(--g)}
+.wrap{max-width:1440px;margin:0 auto}
+.lbl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mute);margin-bottom:clamp(18px,2.4vw,32px)}
+.lbl i{font-style:normal;background:var(--red);color:#000;padding:1px 7px;border-radius:3px}
+.on-red .lbl{color:#000a}.on-red .lbl i{background:#000;color:var(--red)}
+.disp,.wide{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:0;margin:0;text-wrap:balance}
+
+.btn{display:inline-flex;align-items:center;gap:28px;min-height:46px;border-bottom:1px solid currentColor;font-weight:700;letter-spacing:.02em;font-size:13px;transition:gap .3s var(--ease),color .2s}
+.btn:hover,.btn:focus-visible{gap:44px;color:var(--red);outline:none}
+
+/* revelação por linha (só quando o JS roda) */
+.rv{display:block}
+.js .rv{overflow:hidden;padding-bottom:.04em}
+.js .rv>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.js .rv.in>span{transform:none}
+.js .up{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .up.in{opacity:1;transform:none}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);pointer-events:none}
+.top>*{pointer-events:auto}
+.top .logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:20px}
+.top .logo img{width:34px}
+.mbtn{display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:#000a;backdrop-filter:blur(10px);color:var(--ink);font:700 13px var(--fe);font-variation-settings:"wdth" 125;letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.mbtn b{display:grid;gap:4px}.mbtn b::before,.mbtn b::after{content:"";width:16px;height:2px;background:currentColor;transition:transform .3s}
+.menu-open .mbtn b::before{transform:translateY(3px) rotate(45deg)}.menu-open .mbtn b::after{transform:translateY(-3px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:40;background:var(--red);color:#000;padding:110px var(--g) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+.menu-open .menu{clip-path:inset(0)}
+.menu ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu li{counter-increment:m;border-top:1px solid #0003}
+.menu li a{display:flex;align-items:baseline;gap:18px;padding:6px 0;font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,92px);line-height:1}
+.menu li a::before{content:"0" counter(m);font:700 13px var(--fe);font-variation-settings:"wdth" 125}
+.menu li a:hover{padding-left:16px;transition:padding .3s}
+.menu .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+
+/* palco do 3D fixo */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--so,1)}
+.stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--sx,16)*1vw),calc(var(--sy,0)*1vh)) scale(var(--ss,1));will-change:transform}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 100%,#FF001955,#0000 70%),linear-gradient(90deg,#000d 0,#0006 45%,#0000 70%)}
+.intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.intro h1{font-size:clamp(56px,9.4vw,156px)}
+.intro .sub{font-size:clamp(14px,1.1vw,17px);margin:24px 0 32px;max-width:34ch}
+.intro .ctas{display:flex;gap:16px 40px;flex-wrap:wrap}
+.intro .scroll{position:absolute;left:var(--g);bottom:24px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.badge{position:absolute;right:var(--g);bottom:24px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:#0008;backdrop-filter:blur(8px);font-size:11px;font-weight:700;letter-spacing:.02em;max-width:250px}
+.studio{min-height:110svh;display:flex;flex-direction:column;justify-content:center}
+.studio h2{font-size:clamp(38px,5.6vw,88px);max-width:16ch}
+.studio .row{display:flex;justify-content:flex-end;margin-top:clamp(28px,5vw,72px)}
+.studio .row div{max-width:420px}
+.studio .row p{font-size:clamp(14px,1.05vw,16px)}
+
+/* letreiro */
+.mq{position:relative;z-index:2;background:var(--bg);padding:clamp(24px,4vw,56px) 0;overflow:hidden;border-top:1px solid var(--line)}
+.mq .lane{display:flex;white-space:nowrap;gap:.35em;font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:clamp(80px,15vw,240px);line-height:.95;transform:translateX(calc(var(--mx,0)*1px));will-change:transform}
+.mq .lane span{flex:none;display:inline-flex;align-items:center;gap:.35em}
+.mq .lane span::after{content:"";width:.14em;height:.14em;border-radius:50%;background:var(--red)}
+.mq .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mq .cap{display:flex;gap:10px;padding:16px var(--g) 0;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+
+/* manifesto */
+.mani{background:var(--bg)}
+.mani .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.mani h2{font-size:clamp(48px,8.5vw,140px);color:var(--red)}
+.mani h3{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:clamp(26px,2.6vw,38px);line-height:1;margin:6px 0 18px}
+.mani p{font-size:clamp(14px,1.05vw,16px)}
+.mani .k{font-size:13px;font-weight:700;color:var(--mute)}
+
+/* mosaico */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:12px;margin-top:clamp(28px,4vw,56px)}
+.card{position:relative;border-radius:10px;overflow:hidden;background:var(--coal);padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.card .t{font-size:12px;letter-spacing:.02em;font-weight:700}
+.card h3{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(30px,2.8vw,46px);line-height:.92;margin:0;position:relative;z-index:1}
+.card.ph{padding:0}
+.card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card.ph:hover img{transform:scale(1.05)}
+.card.ph .t,.card.ph h3{position:relative;z-index:1;padding:22px}
+.card.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000c)}
+.card.ph .t{z-index:2}.card.ph h3{z-index:2}
+.c-red{background:var(--red);color:#000}
+.c-cream{background:var(--ink);color:var(--wine)}
+.big-n{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(110px,13vw,210px);line-height:.8}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.chips span{aspect-ratio:1;border-radius:6px;display:flex;align-items:flex-end;padding:6px;font-size:10px;font-weight:700}
+.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}.s7{grid-column:span 7}.s8{grid-column:span 8}.s6{grid-column:span 6}.tall{grid-row:span 2}
+
+/* faixas de projeto */
+.works-h{text-align:center}
+.works-h .lbl{justify-content:center}
+.works-h h2{font-size:clamp(44px,7vw,112px)}
+.proj{position:relative;z-index:2;overflow:hidden;border-top:1px solid var(--line);padding:24px 0 clamp(48px,6vw,96px)}
+.proj.on-red{background:var(--red);color:#000;border:0}
+.proj.on-cream{background:var(--ink);color:var(--wine);border:0}
+.proj .meta{display:flex;justify-content:space-between;gap:12px;padding:0 var(--g);font-size:13px;font-weight:700;letter-spacing:.02em}
+.proj .meta i{font-style:normal;opacity:.7}
+.proj .scene{position:relative;display:grid;place-items:center;margin-top:clamp(24px,4vw,56px);min-height:clamp(320px,52vw,760px)}
+.proj .bgtxt{position:absolute;top:50%;left:0;display:flex;gap:.3em;white-space:nowrap;font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(150px,24vw,400px);line-height:1;transform:translate(calc(var(--mx,0)*1px),-50%);will-change:transform}
+.proj .bgtxt span{flex:none}
+.proj .bgtxt span::after{content:"\00B7";margin-left:.3em}
+.proj .pic{position:relative;width:min(64vw,940px);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #0009;transform:scale(calc(.78 + var(--p,0)*.22));will-change:transform}
+.proj .pic.tallp{width:min(34vw,460px)}
+.proj .pic img,.proj .pic video{width:100%;height:auto}
+.proj .desc{display:flex;justify-content:flex-end;padding:clamp(24px,3vw,40px) var(--g) 0}
+.proj .desc p{max-width:440px;font-size:clamp(14px,1.05vw,16px)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--g) 8px;scrollbar-width:thin}
+.strip img{flex:none;width:clamp(200px,22vw,320px);border-radius:6px;scroll-snap-align:start;height:auto}
+
+/* lista do sistema */
+.sys{position:relative;z-index:2;overflow:hidden;background:#000}
+.sys .glow{position:absolute;inset:-20%;background:linear-gradient(115deg,#0000 22%,#FF0019 34%,#0000 46%,#0000 56%,#A6000F 66%,#0000 78%),radial-gradient(40% 50% at 15% 85%,#FF001999,#0000 70%);filter:blur(40px);opacity:.9;transform:rotate(calc(var(--p,0)*20deg - 10deg)) scale(1.2)}
+.sys .wrap{position:relative}
+.rows{list-style:none;margin:clamp(20px,3vw,40px) 0 0;padding:0}
+.rows li{border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(10px,1.4vw,18px) 0;transition:padding .4s var(--ease),color .2s}
+.rows a:hover,.rows a:focus-visible{padding-left:24px;color:var(--red);outline:none}
+.rows .n{font-size:13px;font-weight:700;color:var(--mute)}
+.rows .w{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(48px,7.6vw,128px);line-height:.92}
+.rows .d{font-size:12px;letter-spacing:.02em;color:var(--mute);text-align:right;max-width:240px}
+
+/* cores */
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:clamp(28px,4vw,48px)}
+.sw button{all:unset;cursor:pointer;border-radius:8px;min-height:clamp(150px,16vw,230px);padding:14px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .4s var(--ease)}
+.sw button:hover{transform:translateY(-8px)}
+.sw button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sw .hx{font-weight:700;font-size:13px}
+.sw .nm{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;font-size:26px;line-height:.95;display:block}
+.sw .us{font-size:11px;opacity:.8}
+
+/* movimento */
+.motion{position:relative;z-index:2;min-height:150svh;overflow:hidden;background:var(--bg)}
+.motion .txt{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--g);z-index:1;pointer-events:none}
+.motion .txt h2{font-size:clamp(52px,8vw,136px);max-width:7ch}
+.motion .txt p{max-width:300px;margin-top:20px}
+.flo{position:absolute;inset:0}
+.flo figure{position:absolute;margin:0;border-radius:8px;overflow:hidden;box-shadow:0 30px 60px #000a;transform:translateY(calc(var(--p,0)*var(--v)*-1px)) rotate(var(--r));will-change:transform}
+.flo figure img,.flo figure video{width:100%;height:auto}
+
+/* rodapé */
+footer{position:relative;z-index:2;background:var(--bg);padding:clamp(72px,9vw,140px) var(--g) 24px;border-top:1px solid var(--line)}
+footer .cta{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+footer .cta h2{font-size:clamp(44px,6.5vw,104px);max-width:12ch}
+footer .giant{margin:clamp(48px,7vw,110px) 0 clamp(24px,3vw,40px);display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
+footer .giant img{width:clamp(80px,14vw,220px);flex:none}
+footer .giant span{font-family:var(--fd);font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:clamp(64px,15vw,260px);line-height:.8;letter-spacing:0;white-space:nowrap}
+footer .giant b{color:var(--red);font-weight:900}
+footer .bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+
+@media(max-width:1000px){
+ .s5,.s4,.s3,.s7,.s8,.s6{grid-column:span 6}
+ .sw{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .stage video,.stage img{inset:auto;left:-70%;top:8%;width:240%;height:auto;max-width:none}
+ .stage::after{background:linear-gradient(#0000 25%,#000d 62%)}
+ .intro{justify-content:flex-end;padding-bottom:90px}
+ .badge{display:none}
+ .mani .grid2{grid-template-columns:minmax(0,1fr)}
+ .bento{grid-template-columns:minmax(0,1fr)}
+ .s5,.s4,.s3,.s7,.s8,.s6{grid-column:auto}.tall{grid-row:auto}
+ .proj .pic{width:86vw}.proj .pic.tallp{width:66vw}
+ .rows a{grid-template-columns:44px minmax(0,1fr)}.rows .d{display:none}
+ .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .motion{min-height:auto}.motion .txt{position:relative;height:auto;padding:90px var(--g) 20px}
+ .flo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 var(--g) 80px}
+ .flo figure{position:relative!important;left:auto!important;top:auto!important;width:auto!important;transform:rotate(var(--r))}
+ .top .logo span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .rv>span,.js .up{transform:none!important;opacity:1!important;transition:none}
+ .mq .lane,.proj .bgtxt,.proj .pic,.flo figure,.stage video,.sys .glow{transform:none!important}
+}
+/* acentos desenhados: a Base Neue não tem Á Ã Â É Ê Í Ó Õ Ô Ú Ç */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ac{position:relative}
+.ac::after{content:"";position:absolute;left:50%;background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;pointer-events:none}
+.ac[data-a]::after{top:calc(var(--ac-gap,0em) - var(--h))}
+.ac[data-a=agudo]{--w:.2em;--h:.13em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M6 0H10L4 10H0Z'/%3E%3C/svg%3E")}
+.ac[data-a=grave]{--w:.2em;--h:.13em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H4L10 10H6Z'/%3E%3C/svg%3E")}
+.ac[data-a=circ]{--w:.3em;--h:.13em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M3.6 0H6.4L10 10H7L5 4.6L3 10H0Z'/%3E%3C/svg%3E")}
+.ac[data-a=til]{--w:.32em;--h:.12em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M2.5 10C4 3.5 8.5 2.5 14 5.8S24.5 9 29.5 2' fill='none' stroke='black' stroke-width='4.4' stroke-linecap='square'/%3E%3C/svg%3E")}
+.ac[data-a=ced]{--w:.17em;--h:.2em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 10'%3E%3Cpath d='M3 0H5.3V3C7.4 3.1 8 4.5 8 6C8 8.6 5.5 10 1 10V8.2C4 8.2 5.1 7.4 5.1 6.3C5.1 5.4 4.3 5 3 5Z'/%3E%3C/svg%3E")}
+.ac[data-a]::after{width:var(--w);height:var(--h);transform:translateX(-50%)}
+.ac[data-a=ced]::after{top:var(--ac-base,1em)}
+.ac.hv[data-a=agudo],.ac.hv[data-a=grave]{--w:.16em;--h:.12em}
+.ac.hv[data-a=agudo]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M5 0H10L5 10H0Z'/%3E%3C/svg%3E")}
+.ac.hv[data-a=grave]{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H5L10 10H5Z'/%3E%3C/svg%3E")}
+.ac.hv[data-a=circ]{--w:.25em;--h:.12em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M3 0H7L10 10H6.4L5 5.6L3.6 10H0Z'/%3E%3C/svg%3E")}
+.ac.hv[data-a=til]{--w:.26em;--h:.11em;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 13'%3E%3Cpath d='M3 10.5C4 4 8 2.6 13 6S22 9.6 24 2.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='square'/%3E%3C/svg%3E")}
+.ac.hv[data-a=ced]{--w:.15em;--h:.2em}
+.js .rv{padding-top:.16em;margin-top:-.16em}
+.js .rv:has(.ac.hv){margin-top:.02em}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#topo" aria-label="Fala Rapá, início"><img src="marca/01_wordmark.svg" alt=""><span>Fala Rapá!</span></a>
+ <button class="mbtn" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu <b aria-hidden="true"></b></button>
+</header>
+<nav class="menu" id="menu" aria-label="Seções" inert>
+ <ol>
+  <li><a href="#topo">Intro</a></li>
+  <li><a href="#manifesto">Manifesto</a></li>
+  <li><a href="#olhar">De perto</a></li>
+  <li><a href="#projetos">Na rua</a></li>
+  <li><a href="#sistema">Sistema</a></li>
+  <li><a href="#contato">Contato</a></li>
+ </ol>
+ <div class="foot"><span>Identidade visual 2026</span><a href="https://www.instagram.com/falarapapodcast/">Instagram</a><a href="https://www.youtube.com/@falarapa">YouTube</a></div>
+</nav>
+
+<div class="stage" aria-hidden="true">
+ <img src="img/hero-poster.jpg" alt="">
+ <video id="hv" src="vid/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+</div>
+
+<main>
+<section class="sec intro" id="topo">
+ <div class="wrap" style="width:100%">
+  <div class="lbl">00 / Intro <i>FR</i></div>
+  <h1 class="disp"><span class="rv"><span>Papo reto</span></span><span class="rv"><span>com quem</span></span><span class="rv"><span>faz a cena</span></span><span class="rv"><span>acontecer.</span></span></h1>
+  <p class="sub up">Identidade visual do Fala Rapá!, o podcast sobre o que ninguém vê, mas todo mundo sente.</p>
+  <div class="ctas up"><a class="btn" href="#manifesto">Ler o manifesto <span aria-hidden="true">&#8599;</span></a><a class="btn" href="#projetos">Ver aplicações <span aria-hidden="true">&#8599;</span></a></div>
+ </div>
+ <span class="scroll">Role pra explorar</span>
+ <div class="badge"><img src="marca/03_monograma-FR.svg" alt="" width="28">Grafite escovado no 3D. Holografia no vinil.</div>
+</section>
+
+<section class="sec studio" id="conceito">
+ <div class="wrap" style="width:100%">
+  <div class="lbl">01 / Conceito <i>QTLC</i></div>
+  <h2 class="wide"><span class="rv"><span>Quem tava lá conta.</span></span><span class="rv"><span>A gente abre o microfone</span></span><span class="rv"><span>pra quem faz a cena</span></span><span class="rv"><span>por dentro.</span></span></h2>
+  <div class="row"><div class="up">
+   <p>Hosts cariocas, rap, trap e a cena musical brasileira. O primeiro setup, o feat, a decisão de mixagem e o crédito, contados por quem estava na sala.</p>
+   <a class="btn" href="#olhar">Ver a identidade <span aria-hidden="true">&#8599;</span></a>
+  </div></div>
+ </div>
+</section>
+
+<div class="mq" data-mq="-0.6" aria-hidden="true">
+ <div class="lane"><span>Fala Rapá</span><span class="out">Papo reto</span><span>A cena</span><span class="out">Quem tava lá</span><span>Fala Rapá</span><span class="out">Papo reto</span><span>A cena</span></div>
+ <div class="cap">02 / Manifesto <span>&#8212;</span> uma frase que vira marca</div>
+</div>
+
+<section class="sec mani" id="manifesto" style="padding-top:clamp(40px,5vw,80px)">
+ <div class="wrap">
+  <h2 class="disp"><span class="rv"><span>A cena acontece</span></span><span class="rv"><span>muito antes de</span></span><span class="rv"><span>virar assunto.</span></span></h2>
+  <div class="grid2">
+   <div class="up"><span class="k">PT</span>
+    <p>Antes do som sair, do clipe ir pro ar, do nome circular, tem gente fazendo acontecer. Tem ideia que muda de mão, sessão que atravessa a madrugada e história que só quem tava lá sabe contar.</p>
+    <p>O Fala Rapá abre o microfone pra esse corre. Do estúdio à rua, a gente troca ideia com quem constrói a cena por dentro.</p>
+    <p style="color:var(--red)">Papo reto com quem faz a cena acontecer.</p></div>
+   <div class="up"><span class="k">EN</span>
+    <h3>The scene takes shape long before people start talking about it.</h3>
+    <p>Before the track drops, before the video goes live, before the name gets around, there are people putting in the work. Ideas pass from hand to hand. Sessions run into the next morning. And some stories can only be told by the people who were there.</p>
+    <p>Fala Rapá opens the mic to those stories. From the studio to the streets, we sit down with the people building the scene from the inside.</p>
+    <p style="color:var(--red)">Real talk with the people who make the scene happen.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="olhar" style="background:var(--bg)">
+ <div class="wrap">
+  <div class="lbl">03 / De perto <i>MARCA</i></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+   <h2 class="wide" style="font-size:clamp(44px,6vw,96px)"><span class="rv"><span>Um olhar de perto.</span></span></h2>
+   <p class="up" style="max-width:360px">O nome constrói o volume: FALA e RAPÁ nas duas faces de um cubo que vira balão de fala.</p>
+  </div>
+  <div class="bento">
+   <div class="card c-red s5 tall up"><span class="t">Assinatura principal</span><img src="marca/01_wordmark.svg" alt="Assinatura do Fala Rapá: nome em cubo com ponta de balão" style="width:72%;margin:20px auto"><h3>A dobra nasce da quina.</h3></div>
+   <div class="card ph s7 up"><img src="img/laptop.jpg" alt="Notebook com stickers holográficos" loading="lazy"><span class="t">Stickers / vinil holográfico</span><h3>Colou, virou cena.</h3></div>
+   <div class="card c-cream s4 up"><span class="t">Ritmo de pauta</span><span class="big-n">808</span><h3>Rec, mix, master.</h3></div>
+   <div class="card s3 up"><span class="t">Paleta</span><div class="chips"><span style="background:#FF0019;color:#000">FF0019</span><span style="background:#FFE3CD;color:#15080F">FFE3CD</span><span style="background:#211F1F;border:1px solid #FFE3CD33">211F1F</span><span style="background:#A6000F">A6000F</span></div><h3 style="font-size:30px">Laranja pra marcar.</h3></div>
+   <div class="card ph s4 tall up"><img src="img/mic.jpg" alt="Microfone com fita e etiqueta Fala Rapá" loading="lazy"><span class="t">Set de gravação</span><h3>O microfone é a marca.</h3></div>
+   <div class="card ph s4 up"><img src="img/bone.jpg" alt="Boné preto com selo" loading="lazy"><span class="t">Merch</span><h3>Selo bordado.</h3></div>
+   <div class="card s4 up" style="background:#2B2023"><span class="t">Monograma</span><img src="marca/03_monograma-FR.svg" alt="Monograma FR" style="width:46%;margin:12px auto"><h3>FR no avatar.</h3></div>
+   <div class="card ph s8 up"><img src="img/moletom.jpg" alt="Moletom com a frase do manifesto" loading="lazy"><span class="t">Moletom do manifesto</span><h3>A frase vai pra rua.</h3></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec works-h" id="projetos" style="background:var(--bg);padding-bottom:clamp(40px,5vw,72px)">
+ <div class="lbl">04 / Na rua <i>4</i></div>
+ <h2 class="wide"><span class="rv"><span>Ideias na rua,</span></span><span class="rv"><span>do estúdio pro feed.</span></span></h2>
+</section>
+
+<article class="proj on-red" data-proj>
+ <div class="meta"><span>01 / Manifesto em peças</span><i>10 cartazes</i></div>
+ <div class="scene"><div class="bgtxt" data-mq="-0.9"><span>Manifesto</span><span>Papo reto</span><span>Manifesto</span><span>Papo reto</span></div>
+  <div class="pic tallp"><img src="img/peca06.jpg" alt="Cartaz do manifesto com o balão Fala Rapá no pattern" loading="lazy"></div></div>
+ <div class="strip" aria-label="As 10 peças do manifesto" tabindex="0" id="st"></div>
+ <div class="desc"><p>Dez cartazes em vermelho e preto quebram o manifesto em frases curtas. Cada um funciona sozinho no feed e, juntos, viram um muro.</p></div>
+</article>
+
+<article class="proj" data-proj>
+ <div class="meta"><span>02 / Sistema de stickers</span><i>Vinil holográfico</i></div>
+ <div class="scene"><div class="bgtxt" data-mq="-0.9"><span>Stickers</span><span>Yo</span><span>Stickers</span><span>Yo</span></div>
+  <div class="pic"><img src="img/stickers.jpg" alt="Cartela de stickers do Fala Rapá" loading="lazy"></div></div>
+ <div class="desc"><p>Os hosts na mesa, o selo redondo, o FR e a tag. Uma cartela pensada pra notebook, case de equipamento e porta de estúdio.</p></div>
+</article>
+
+<article class="proj on-cream" data-proj>
+ <div class="meta"><span>03 / Assinaturas e tipografia</span><i>Base Neue</i></div>
+ <div class="scene"><div class="bgtxt" data-mq="-0.9"><span>Assinaturas</span><span>Tipografia</span><span>Assinaturas</span><span>Tipografia</span></div>
+  <div class="pic"><img src="img/assinaturas.jpg" alt="Prancha de assinaturas e tipografia" loading="lazy"></div></div>
+ <div class="desc"><p>Cubo, empilhada, linha, selo e monograma. Super condensada pra nome e manchete, expandida pra apoio.</p></div>
+</article>
+
+<article class="proj" data-proj>
+ <div class="meta"><span>04 / YouTube e redes</span><i>O convidado conduz</i></div>
+ <div class="scene"><div class="bgtxt" data-mq="-0.9"><span>Shawlin</span><span>Ao vivo</span><span>Shawlin</span><span>Ao vivo</span></div>
+  <div class="pic"><img src="img/thumbs.jpg" alt="Thumbs do episódio completo e do corte" loading="lazy"></div></div>
+ <div class="desc"><p>No episódio completo, o nome do convidado lidera. No corte, o assunto. Canal, avatar e feed seguem a mesma regra.</p></div>
+</article>
+
+<section class="sec sys" id="sistema" data-p>
+ <div class="glow" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="lbl" style="justify-content:center">05 / Sistema <i>6</i></div>
+  <ul class="rows">
+   <li><a href="#olhar"><span class="n">(01)</span><span class="w">Lettering</span><span class="d">Cubo, balão e dobra</span></a></li>
+   <li><a href="#cores"><span class="n">(02)</span><span class="w">Cores</span><span class="d">Laranja, creme e escuros</span></a></li>
+   <li><a href="#manifesto"><span class="n">(03)</span><span class="w">Manifesto</span><span class="d">PT e EN</span></a></li>
+   <li><a href="#projetos"><span class="n">(04)</span><span class="w">Stickers</span><span class="d">Vinil holográfico</span></a></li>
+   <li><a href="#movimento"><span class="n">(05)</span><span class="w">Motion</span><span class="d">Cubo 3D e showcase</span></a></li>
+   <li><a href="#projetos"><span class="n">(06)</span><span class="w">Digital</span><span class="d">Thumbs, canal e feed</span></a></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec" id="cores" style="background:var(--wine)">
+ <div class="wrap">
+  <div class="lbl">06 / Cores <i>8</i></div>
+  <h2 class="wide" style="font-size:clamp(40px,5.4vw,88px)"><span class="rv"><span>Laranja pra marcar.</span></span><span class="rv"><span>Creme pra ler.</span></span><span class="rv"><span>Escuros pra dar base.</span></span></h2>
+  <div class="sw" id="sw"></div>
+  <p class="up" style="margin-top:18px;color:var(--mute)">Clique numa cor pra copiar o HEX. Grafite escovado no 3D, holografia no vinil dos stickers.</p>
+ </div>
+</section>
+
+<section class="motion" id="movimento" data-p>
+ <div class="txt"><div class="lbl">07 / Motion <i>LOOP</i></div><h2 class="disp">Sempre em movimento.</h2><p>O cubo gira, as peças viram carta e o feed ganha ritmo de baralho.</p></div>
+ <div class="flo" id="flo"></div>
+</section>
+</main>
+
+<footer id="contato">
+ <div class="cta">
+  <h2 class="wide"><span class="rv"><span>Fala, Rapá.</span></span><span class="rv"><span>Como é que saiu</span></span><span class="rv"><span>esse som?</span></span></h2>
+  <div style="display:grid;gap:12px"><a class="btn" href="https://www.instagram.com/falarapapodcast/">Instagram @falarapapodcast <span aria-hidden="true">&#8599;</span></a><a class="btn" href="https://www.youtube.com/@falarapa">YouTube @falarapa <span aria-hidden="true">&#8599;</span></a></div>
+ </div>
+ <div class="giant"><img src="marca/01_wordmark.svg" alt=""><span>Fala Rapá<b>!</b></span></div>
+ <div class="bot"><span>Identidade visual 2026</span><span>Studio Nuff</span><span>Papo reto com quem faz a cena acontecer</span></div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* conteúdo gerado */
+const pecas=['Selo redondo','Fala Rapá','Selo no pattern','Papo reto','O que ninguém vê','Balão no pattern','Rec, mix, master','Fala Rapá podcast','Letra distorcida','Selo central'];
+$('#st').innerHTML=pecas.map((n,i)=>`<img src="img/peca${String(i+1).padStart(2,'0')}.jpg" alt="Peça ${i+1} do manifesto: ${n}" loading="lazy" width="900" height="1265">`).join('');
+const cores=[['#FF0019','Laranja Fala Rapá','Assinatura e destaque','#000'],['#FFE3CD','Creme','Texto e respiro','#15080F'],['#211F1F','Carvão','Fundo editorial','#FFE3CD'],['#000000','Preto','Vídeo e contraste','#FFE3CD'],['#15080F','Preto vinho','Fundos de merch','#FFE3CD'],['#F70000','Laranja vivo','Campos gráficos','#000'],['#DB041B','Laranja intenso','Selos e grafismos','#FFE3CD'],['#A6000F','Laranja profundo','Camadas e fundos','#FFE3CD']];
+$('#sw').innerHTML=cores.map(c=>`<button type="button" data-hex="${c[0]}" style="background:${c[0]};color:${c[3]};${c[0]==='#15080F'||c[0]==='#000000'?'box-shadow:inset 0 0 0 1px #FFE3CD33':''}" aria-label="Copiar ${c[1]} ${c[0]}"><span class="hx">${c[0]}</span><span><span class="nm">${c[1]}</span><span class="us">${c[2]}</span></span></button>`).join('');
+$$('#sw button').forEach(b=>b.addEventListener('click',async()=>{const h=b.querySelector('.hx'),o=b.dataset.hex;try{await navigator.clipboard.writeText(o);h.textContent='Copiado'}catch(e){h.textContent=o}setTimeout(()=>h.textContent=o,1300)}));
+const flo=[['img/peca02.jpg',48,8,15,-6,260],['img/mic.jpg',70,4,20,5,420],['img/peca07.jpg',84,40,13,-4,520],['vid/showcase.mp4',52,36,18,3,340],['img/canal.jpg',66,70,22,-3,600],['img/peca09.jpg',86,84,11,7,700],['img/bone.jpg',46,88,16,-5,480]];
+$('#flo').innerHTML=flo.map(f=>`<figure style="left:${f[1]}%;top:${f[2]}%;width:${f[3]}vw;--r:${f[4]}deg;--v:${f[5]}">${f[0].endsWith('.mp4')?`<video src="${f[0]}" poster="img/showcase-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Showcase em formato de feed"></video>`:`<img src="${f[0]}" alt="" loading="lazy">`}</figure>`).join('');
+
+/* menu */
+
+/* acentos: troca a letra acentuada pela letra base da Base Neue e desenha o acento por cima (ou a cedilha por baixo) */
+const AC={'á':'A agudo','à':'A grave','ã':'A til','â':'A circ','é':'E agudo','ê':'E circ','í':'I agudo','ó':'O agudo','ô':'O circ','õ':'O til','ú':'U agudo','ç':'C ced'};
+const acRe=/[áàãâéêíóôõúçÁÀÃÂÉÊÍÓÔÕÚÇ]/;
+const acWalk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>acRe.test(n.nodeValue)&&!n.parentElement.closest('script,style,textarea,.hx')?1:2});
+const acNodes=[];while(acWalk.nextNode())acNodes.push(acWalk.currentNode);
+acNodes.forEach(n=>{const fr=document.createDocumentFragment();let buf='';
+ const flush=()=>{if(buf){fr.append(buf);buf=''}};
+ for(const ch of n.nodeValue){const k=AC[ch.toLowerCase()];if(!k){buf+=ch;continue}flush();const [b,a]=k.split(' ');const s=document.createElement('span');s.className='ac';s.dataset.a=a;s.textContent=b;fr.append(s)}
+ flush();const w=document.createElement('span');w.setAttribute('aria-hidden','true');w.append(fr);const sr=document.createElement('span');sr.className='sr';sr.textContent=n.nodeValue;n.replaceWith(w,sr)});
+/* posição do acento: mede altura de versal e ascendente de cada corte da Base Neue */
+const acFit=()=>{const cv=document.createElement('canvas').getContext('2d');const met=f=>{cv.font=f;const m=cv.measureText('H');return{asc:m.fontBoundingBoxAscent/100,cap:m.actualBoundingBoxAscent/100}};
+ const hv=met('900 100px "BN Super Cond"'),lt=met('500 100px "BN Expanded"');
+ $$('.ac').forEach(s=>{const heavy=/Super Cond/.test(getComputedStyle(s).fontFamily);s.classList.toggle('hv',heavy);const m=heavy?hv:lt;const g=heavy?.04:.07;s.style.setProperty('--ac-gap',(m.asc-m.cap-g).toFixed(3)+'em');s.style.setProperty('--ac-base',(m.asc+.015).toFixed(3)+'em')})};
+document.fonts.ready.then(acFit);acFit();
+const mb=$('#mb'),menu=$('#menu');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.firstChild.textContent=o?'Fechar ':'Menu ';if(o)menu.removeAttribute('inert');else menu.setAttribute('inert','')};
+mb.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* revelações */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.up').forEach((el,i)=>{const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.classList.contains('rv')):[];const k=sib.indexOf(el);if(k>0)el.firstElementChild&&(el.firstElementChild.style.transitionDelay=(k*.09)+'s');io.observe(el)});
+
+/* scroll */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const stage=$('.stage'),intro=$('#topo'),studio=$('#conceito');
+const mqs=$$('[data-mq]'),projs=$$('[data-proj]'),ps=$$('[data-p]'),root=document.documentElement;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const tick=()=>{
+ if(reduce.matches)return;
+ const vh=innerHeight,wide=innerWidth>700;
+ const end=studio.offsetTop+studio.offsetHeight-vh;
+ const k=clamp(scrollY/Math.max(1,end),0,1);
+ stage.style.setProperty('--sx',wide?(16+k*10).toFixed(2):0);
+ stage.style.setProperty('--sy',(k*-6).toFixed(2));
+ stage.style.setProperty('--ss',(1-k*.18).toFixed(3));
+ stage.style.setProperty('--so',clamp(1-(scrollY-end)/(vh*.6),0,1).toFixed(3));
+ for(const m of mqs){const r=m.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=(vh-r.top)/(vh+r.height);m.style.setProperty('--mx',(t*parseFloat(m.dataset.mq)*innerWidth*.9).toFixed(1));const l=m.querySelector('.lane');if(l)l.style.setProperty('--mx',(t*parseFloat(m.dataset.mq)*innerWidth*.9).toFixed(1))}
+ for(const p of projs){const r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;p.querySelector('.pic').style.setProperty('--p',clamp((vh-r.top)/(vh*.85),0,1).toFixed(3))}
+ for(const p of ps){const r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const t=clamp((vh-r.top)/(vh+r.height),0,1);p.style.setProperty('--p',t.toFixed(3));p.querySelectorAll('.flo figure,.glow').forEach(f=>f.style.setProperty('--p',t.toFixed(3)))}
+};
+let q=false;
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}},{passive:true});
+addEventListener('resize',tick);reduce.addEventListener('change',tick);tick();
+
+/* vídeo: loop garantido e pausa fora da tela */
+const hv=$('#hv');const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
+play(hv);addEventListener('pointerdown',()=>play(hv),{once:true});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)play(v);else v.pause()}));
+$$('.flo video').forEach(v=>vio.observe(v));
+}
+</script>
+</body>
+</html>
