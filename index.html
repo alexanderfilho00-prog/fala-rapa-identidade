@@ -23,7 +23,7 @@
 @font-face{font-family:"BN Super Cond";src:url(fonts/BaseNeue-SuperCondBlack.ttf) format("truetype");font-weight:900;font-display:swap}
 @font-face{font-family:"BN Expanded";src:url(fonts/BaseNeue-ExpandedMedium.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:"BN Expanded";src:url(fonts/BaseNeue-ExpandedBold.ttf) format("truetype");font-weight:700;font-display:swap}
-:root{--fd:"BN Super Cond",Archivo,Impact,sans-serif;--fe:"BN Expanded",Archivo,Arial,sans-serif;color-scheme:dark;--bg:#000;--wine:#15080F;--coal:#1A1718;--ink:#FFE3CD;--red:#FF0019;--mute:#FFE3CD8c;--line:#FFE3CD22;--g:max(4vw,16px);--ease:cubic-bezier(.2,.7,.1,1)}
+:root{--fd:"BN Super Cond",Archivo,Impact,sans-serif;--fe:"BN Expanded",Archivo,Arial,sans-serif;color-scheme:dark;--bg:#000;--wine:#15080F;--coal:#1A1718;--ink:#FFE3CD;--red:#FF5E00;--mute:#FFE3CD8c;--line:#FFE3CD22;--g:max(4vw,16px);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.65 var(--fe);font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:0;overflow-x:clip}
@@ -69,7 +69,7 @@ p{margin:0 0 1em;max-width:58ch}
 /* palco do 3D fixo */
 .stage{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--so,1)}
 .stage video,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(calc(var(--sx,16)*1vw),calc(var(--sy,0)*1vh)) scale(var(--ss,1));will-change:transform}
-.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 100%,#FF001955,#0000 70%),linear-gradient(90deg,#000d 0,#0006 45%,#0000 70%)}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 100%,#FF5E0055,#0000 70%),linear-gradient(90deg,#000d 0,#0006 45%,#0000 70%)}
 .intro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
 .intro h1{font-size:clamp(56px,9.4vw,156px)}
 .intro .sub{font-size:clamp(14px,1.1vw,17px);margin:24px 0 32px;max-width:34ch}
@@ -139,7 +139,7 @@ p{margin:0 0 1em;max-width:58ch}
 
 /* lista do sistema */
 .sys{position:relative;z-index:2;overflow:hidden;background:#000}
-.sys .glow{position:absolute;inset:-20%;background:linear-gradient(115deg,#0000 22%,#FF0019 34%,#0000 46%,#0000 56%,#A6000F 66%,#0000 78%),radial-gradient(40% 50% at 15% 85%,#FF001999,#0000 70%);filter:blur(40px);opacity:.9;transform:rotate(calc(var(--p,0)*20deg - 10deg)) scale(1.2)}
+.sys .glow{position:absolute;inset:-20%;background:linear-gradient(115deg,#0000 22%,#FF5E00 34%,#0000 46%,#0000 56%,#C03C00 66%,#0000 78%),radial-gradient(40% 50% at 15% 85%,#FF5E0099,#0000 70%);filter:blur(40px);opacity:.9;transform:rotate(calc(var(--p,0)*20deg - 10deg)) scale(1.2)}
 .sys .wrap{position:relative}
 .rows{list-style:none;margin:clamp(20px,3vw,40px) 0 0;padding:0}
 .rows li{border-top:1px solid var(--line)}
@@ -302,7 +302,7 @@ footer .bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;b
    <div class="card c-red s5 tall up"><span class="t">Assinatura principal</span><img src="marca/01_wordmark.svg" alt="Assinatura do Fala Rapá: nome em cubo com ponta de balão" style="width:72%;margin:20px auto"><h3>A dobra nasce da quina.</h3></div>
    <div class="card ph s7 up"><img src="img/laptop.jpg" alt="Notebook com stickers holográficos" loading="lazy"><span class="t">Stickers / vinil holográfico</span><h3>Colou, virou cena.</h3></div>
    <div class="card c-cream s4 up"><span class="t">Ritmo de pauta</span><span class="big-n">808</span><h3>Rec, mix, master.</h3></div>
-   <div class="card s3 up"><span class="t">Paleta</span><div class="chips"><span style="background:#FF0019;color:#000">FF0019</span><span style="background:#FFE3CD;color:#15080F">FFE3CD</span><span style="background:#211F1F;border:1px solid #FFE3CD33">211F1F</span><span style="background:#A6000F">A6000F</span></div><h3 style="font-size:30px">Laranja pra marcar.</h3></div>
+   <div class="card s3 up"><span class="t">Paleta</span><div class="chips"><span style="background:#FF5E00;color:#000">FF5E00</span><span style="background:#FFE3CD;color:#15080F">FFE3CD</span><span style="background:#211F1F;border:1px solid #FFE3CD33">211F1F</span><span style="background:#C03C00">C03C00</span></div><h3 style="font-size:30px">Laranja pra marcar.</h3></div>
    <div class="card ph s4 tall up"><img src="img/mic.jpg" alt="Microfone com fita e etiqueta Fala Rapá" loading="lazy"><span class="t">Set de gravação</span><h3>O microfone é a marca.</h3></div>
    <div class="card ph s4 up"><img src="img/bone.jpg" alt="Boné preto com selo" loading="lazy"><span class="t">Merch</span><h3>Selo bordado.</h3></div>
    <div class="card s4 up" style="background:#2B2023"><span class="t">Monograma</span><img src="marca/03_monograma-FR.svg" alt="Monograma FR" style="width:46%;margin:12px auto"><h3>FR no avatar.</h3></div>
@@ -392,7 +392,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* conteúdo gerado */
 const pecas=['Selo redondo','Fala Rapá','Selo no pattern','Papo reto','O que ninguém vê','Balão no pattern','Rec, mix, master','Fala Rapá podcast','Letra distorcida','Selo central'];
 $('#st').innerHTML=pecas.map((n,i)=>`<img src="img/peca${String(i+1).padStart(2,'0')}.jpg" alt="Peça ${i+1} do manifesto: ${n}" loading="lazy" width="900" height="1265">`).join('');
-const cores=[['#FF0019','Laranja Fala Rapá','Assinatura e destaque','#000'],['#FFE3CD','Creme','Texto e respiro','#15080F'],['#211F1F','Carvão','Fundo editorial','#FFE3CD'],['#000000','Preto','Vídeo e contraste','#FFE3CD'],['#15080F','Preto vinho','Fundos de merch','#FFE3CD'],['#F70000','Laranja vivo','Campos gráficos','#000'],['#DB041B','Laranja intenso','Selos e grafismos','#FFE3CD'],['#A6000F','Laranja profundo','Camadas e fundos','#FFE3CD']];
+const cores=[['#FF5E00','Laranja Fala Rapá','Assinatura e destaque','#000'],['#FFE3CD','Creme','Texto e respiro','#15080F'],['#211F1F','Carvão','Fundo editorial','#FFE3CD'],['#000000','Preto','Vídeo e contraste','#FFE3CD'],['#15080F','Preto vinho','Fundos de merch','#FFE3CD'],['#FF7400','Laranja vivo','Campos gráficos','#000'],['#FB5000','Laranja intenso','Selos e grafismos','#FFE3CD'],['#C03C00','Laranja profundo','Camadas e fundos','#FFE3CD']];
 $('#sw').innerHTML=cores.map(c=>`<button type="button" data-hex="${c[0]}" style="background:${c[0]};color:${c[3]};${c[0]==='#15080F'||c[0]==='#000000'?'box-shadow:inset 0 0 0 1px #FFE3CD33':''}" aria-label="Copiar ${c[1]} ${c[0]}"><span class="hx">${c[0]}</span><span><span class="nm">${c[1]}</span><span class="us">${c[2]}</span></span></button>`).join('');
 $$('#sw button').forEach(b=>b.addEventListener('click',async()=>{const h=b.querySelector('.hx'),o=b.dataset.hex;try{await navigator.clipboard.writeText(o);h.textContent='Copiado'}catch(e){h.textContent=o}setTimeout(()=>h.textContent=o,1300)}));
 const flo=[['img/peca02.jpg',48,8,15,-6,260],['img/mic.jpg',70,4,20,5,420],['img/peca07.jpg',84,40,13,-4,520],['vid/showcase.mp4',52,36,18,3,340],['img/canal.jpg',66,70,22,-3,600],['img/peca09.jpg',86,84,11,7,700],['img/bone.jpg',46,88,16,-5,480]];
